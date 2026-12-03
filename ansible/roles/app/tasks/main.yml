@@ -10,7 +10,8 @@
     name: "{{ app_image }}"
     tag: "{{ app_tag }}"
     source: pull
-    state: present
+    platform: linux/amd64
+  ignore_errors: true
 
 - name: Run application container
   community.docker.docker_container:

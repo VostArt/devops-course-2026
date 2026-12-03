@@ -1,6 +1,6 @@
 ---
 app_image: "ghcr.io/vostart/devops-ci-app"
-app_tag: "e136d1945c71b7890abcdef1234567890abcdef1" # УКАЖИТЕ СВОЙ 40-ЗНАЧНЫЙ SHA ИЗ ПР 10!
+app_tag: "989f6eceed3f78563bc8831d761a292763a603a6"
 app_container_name: "devops-ci-app"
 app_host_port: 5000
 app_internal_port: 5000

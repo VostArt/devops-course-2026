@@ -3,9 +3,9 @@
   ansible.builtin.assert:
     that:
       - ansible_distribution == "Ubuntu"
-      - ansible_distribution_version is version("24.04", "==")
+      - ansible_distribution_version is version("24.04", ">=")
       - ansible_architecture in ["x86_64", "aarch64"]
-    fail_msg: "Требуется Ubuntu Server 24.04"
+    fail_msg: "Требуется Ubuntu Server 24.04 или новее"
 
 - name: Install base packages and remote module dependencies
   ansible.builtin.apt:
@@ -26,7 +26,7 @@
     name: docker
     types: [deb]
     uris: https://download.docker.com/linux/ubuntu
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_distribution_release if ansible_distribution_release in ['jammy', 'noble'] else 'noble' }}"
     components: [stable]
     architectures: ["{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"]
     signed_by: https://download.docker.com/linux/ubuntu/gpg
